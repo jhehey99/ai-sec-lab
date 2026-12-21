@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JP // AI & Security Lab
 
-## Getting Started
+Static-first Next.js (App Router) + TypeScript + Tailwind CSS + local Markdown curriculum tracker and security lab blog. Zero database, zero auth overhead, instant Vercel deploys.
 
-First, run the development server:
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Daily Learning Workflow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Break a lab** (PortSwigger Web Security Academy, Azure sandbox, Gandalf, Crucible).
+2. **Debrief with AI**: copy the prompt from `/workflow` (or [`AI_TUTOR_PROMPT.md`](./AI_TUTOR_PROMPT.md)) so AI quizzes you before helping format your notes.
+3. **Scaffold a writeup**:
 
-## Learn More
+```bash
+npm run new-post -- --module p1-auth-access --title "PortSwigger: User ID Controlled by Request Parameter"
+```
 
-To learn more about Next.js, take a look at the following resources:
+Optional flags: `--source`, `--tags "portswigger,idor"`, `--lab-url "https://..."`, `--draft`, `--dry-run`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Write** using the **Break → Root Cause → Production Fix → AI/Agentic Twist → Key Takeaways** structure inside the new file under `content/posts/`.
+5. **Update progress** in `src/data/curriculum.ts` (flip `done: true` on finished labs and update module `status`: `todo` | `in_progress` | `done`).
+6. **Publish**: `git add . && git commit -m "lab: ..." && git push`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Security Defaults Included
 
-## Deploy on Vercel
+- Raw HTML inside Markdown stays disabled (`allowDangerousHtml` off in `src/lib/markdown.ts`), so XSS payloads in writeups render as escaped text.
+- Baseline security headers in `next.config.ts` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `Content-Security-Policy-Report-Only`). Once you verify zero violations in browser DevTools, switch the CSP header from `-Report-Only` to `Content-Security-Policy`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy to Vercel (2 Minutes)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this directory to a GitHub repository.
+2. In Vercel, click **Add New → Project** and import the repository.
+3. Keep defaults (Framework: Next.js, Build Command: `next build`, no environment variables needed).
+4. Click **Deploy**. Every `git push` publishes new writeups automatically.

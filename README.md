@@ -32,9 +32,6 @@ Optional flags: `--source`, `--tags "portswigger,idor"`, `--lab-url "https://...
 - Raw HTML inside Markdown stays disabled (`allowDangerousHtml` off in `src/lib/markdown.ts`), so XSS payloads in writeups render as escaped text.
 - Baseline security headers in `next.config.ts` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `Content-Security-Policy-Report-Only`). Once you verify zero violations in browser DevTools, switch the CSP header from `-Report-Only` to `Content-Security-Policy`.
 
-## Deploy to Vercel (2 Minutes)
+## Deploy to Vercel (Auto-Deploy Connected)
 
-1. Push this directory to a GitHub repository.
-2. In Vercel, click **Add New → Project** and import the repository.
-3. Keep defaults (Framework: Next.js, Build Command: `next build`, no environment variables needed).
-4. Click **Deploy**. Every `git push` publishes new writeups automatically.
+Connected to GitHub repository [`jhehey99/ai-sec-lab`](https://github.com/jhehey99/ai-sec-lab) on Vercel (`main` branch). Every `git push` builds and publishes new writeups automatically with zero environment variables required.

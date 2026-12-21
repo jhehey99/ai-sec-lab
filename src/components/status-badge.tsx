@@ -2,20 +2,22 @@ import type { ModuleStatus } from "@/data/curriculum";
 
 const STATUS_CONFIG: Record<
   ModuleStatus,
-  { label: string; className: string }
+  { label: string; dot: string; text: string }
 > = {
   done: {
-    label: "DONE",
-    className:
-      "bg-emerald-500/10 text-emerald-400 border-emerald-500/25",
+    label: "done",
+    dot: "bg-emerald-400",
+    text: "text-emerald-400",
   },
   in_progress: {
-    label: "IN PROGRESS",
-    className: "bg-amber-500/10 text-amber-400 border-amber-500/25",
+    label: "active",
+    dot: "bg-amber-400",
+    text: "text-amber-400",
   },
   todo: {
-    label: "TODO",
-    className: "bg-zinc-800/80 text-zinc-400 border-zinc-700/80",
+    label: "todo",
+    dot: "bg-zinc-600",
+    text: "text-zinc-400",
   },
 };
 
@@ -23,9 +25,13 @@ export function StatusBadge({ status }: { status: ModuleStatus }) {
   const cfg = STATUS_CONFIG[status];
   return (
     <span
-      className={`inline-flex items-center rounded px-2 py-0.5 font-mono text-[11px] font-medium tracking-wide border whitespace-nowrap ${cfg.className}`}
+      className={`inline-flex items-center gap-1.5 font-mono text-xs whitespace-nowrap ${cfg.text}`}
     >
-      {cfg.label}
+      <span
+        className={`h-1.5 w-1.5 rounded-full ${cfg.dot}`}
+        aria-hidden="true"
+      />
+      <span>{cfg.label}</span>
     </span>
   );
 }

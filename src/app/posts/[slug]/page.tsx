@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getModuleById } from "@/data/curriculum";
+import { formatDate } from "@/lib/format";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 
 interface PostPageProps {
@@ -20,7 +21,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) {
-    return { title: "Writeup Not Found" };
+    return { title: "Note Not Found" };
   }
   return {
     title: post.title,
@@ -46,28 +47,32 @@ export default async function PostDetailPage({ params }: PostPageProps) {
       : null;
 
   return (
-    <div className="space-y-8">
-      <header className="space-y-4 border-b border-[#27272a] pb-6">
+    <div className="max-w-2xl space-y-7">
+      <header className="space-y-4">
         <Link
           href="/posts"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#a1a1aa] hover:text-sky-400 transition-colors"
+          className="inline-flex items-center gap-1 font-mono text-xs text-[#a1a1aa] hover:text-sky-400 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-          Back to Writeups
+          Notes
         </Link>
 
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#a1a1aa]">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#f4f4f5] leading-tight">
+          {post.title}
+        </h1>
+
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums text-[#a1a1aa]">
           <Link
             href={`/curriculum/${post.moduleId}`}
-            className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-200 hover:bg-sky-500/20 hover:text-sky-300 transition-colors"
+            translate="no"
+            className="text-zinc-200 hover:text-sky-400 transition-colors"
           >
-            {linkedModule
-              ? `${linkedModule.code} · ${linkedModule.id}`
-              : post.moduleId}
+            {linkedModule?.code ?? post.moduleId}
           </Link>
-          <span>{post.date}</span>
           <span>·</span>
-          <span>{post.readingMinutes} min read</span>
+          <span>{formatDate(post.date)}</span>
+          <span>·</span>
+          <span>{post.readingMinutes} min</span>
           <span>·</span>
           <span>{post.source}</span>
           {post.labUrl ? (
@@ -77,78 +82,72 @@ export default async function PostDetailPage({ params }: PostPageProps) {
                 href={post.labUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300"
+                className="inline-flex items-center gap-0.5 text-sky-400 hover:text-sky-300 transition-colors"
               >
-                Lab URL
+                Lab
                 <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
               </a>
             </>
           ) : null}
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#f4f4f5] leading-tight">
-          {post.title}
-        </h1>
-
         {post.summary ? (
-          <p className="text-base text-[#a1a1aa] leading-relaxed max-w-3xl">
+          <p className="border-l-2 border-sky-400/70 pl-3.5 text-sm sm:text-base text-zinc-300 leading-relaxed">
             {post.summary}
           </p>
         ) : null}
 
-        {post.tags.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
-            {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded border border-[#27272a] bg-[#111113] px-2 py-0.5 font-mono text-[11px] text-[#a1a1aa]"
-              >
-                #{tag}
+        {post.headings.length > 0 ? (
+          <nav
+            aria-label="Sections"
+            className="border-y border-zinc-800/80 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-[#a1a1aa]"
+          >
+            {post.headings.map((heading, idx) => (
+              <span key={heading.id} className="inline-flex items-center gap-3">
+                {idx > 0 ? (
+                  <span aria-hidden="true" className="text-zinc-700">
+                    /
+                  </span>
+                ) : null}
+                <a
+                  href={`#${heading.id}`}
+                  className="hover:text-sky-400 transition-colors"
+                >
+                  {heading.text}
+                </a>
               </span>
             ))}
-          </div>
+          </nav>
         ) : null}
       </header>
 
       <article
-        className="prose-lab max-w-3xl"
+        className="prose-lab"
         dangerouslySetInnerHTML={{ __html: post.html }}
       />
 
       {newerPost || olderPost ? (
         <nav
-          aria-label="Adjacent writeups"
-          className="grid sm:grid-cols-2 gap-3 pt-8 border-t border-[#27272a]"
+          aria-label="Adjacent notes"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-6 border-t border-zinc-800/80 text-sm"
         >
           {olderPost ? (
             <Link
               href={`/posts/${olderPost.slug}`}
-              className="group rounded-xl border border-[#27272a] bg-[#111113] p-4 hover:border-sky-500/40 transition-colors"
+              className="text-[#a1a1aa] hover:text-sky-400 transition-colors truncate"
             >
-              <p className="font-mono text-[11px] text-[#71717a] mb-1 inline-flex items-center gap-1">
-                <ArrowLeft className="w-3 h-3" aria-hidden="true" />
-                Older writeup
-              </p>
-              <p className="text-sm font-medium text-[#f4f4f5] group-hover:text-sky-400 transition-colors">
-                {olderPost.title}
-              </p>
+              ← {olderPost.title}
             </Link>
           ) : (
-            <div />
+            <span />
           )}
 
           {newerPost ? (
             <Link
               href={`/posts/${newerPost.slug}`}
-              className="group rounded-xl border border-[#27272a] bg-[#111113] p-4 hover:border-sky-500/40 transition-colors sm:text-right"
+              className="text-[#a1a1aa] hover:text-sky-400 transition-colors sm:text-right truncate"
             >
-              <p className="font-mono text-[11px] text-[#71717a] mb-1 inline-flex items-center gap-1 sm:justify-end">
-                Newer writeup
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </p>
-              <p className="text-sm font-medium text-[#f4f4f5] group-hover:text-sky-400 transition-colors">
-                {newerPost.title}
-              </p>
+              {newerPost.title} →
             </Link>
           ) : null}
         </nav>

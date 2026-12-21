@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, FileText } from "lucide-react";
-import { ProgressBar } from "@/components/progress-bar";
-import { StatusBadge } from "@/components/status-badge";
 import {
   PHASES,
+  type ModuleStatus,
   getCurriculumStats,
   getModulesByPhase,
 } from "@/data/curriculum";
 import { getAllPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Curriculum",
+  title: "Track",
   description:
-    "4-phase AI & Security learning roadmap tailored for Senior .NET/Azure engineers.",
+    "4-phase AI & Security learning track tailored for Senior .NET/Azure engineers.",
+};
+
+const DOT_COLOR: Record<ModuleStatus, string> = {
+  done: "bg-emerald-400",
+  in_progress: "bg-amber-400",
+  todo: "bg-zinc-600",
 };
 
 export default async function CurriculumPage() {
@@ -30,127 +34,80 @@ export default async function CurriculumPage() {
 
   return (
     <div className="space-y-10">
-      <header className="space-y-3 border-b border-[#27272a] pb-6">
-        <p className="font-mono text-xs uppercase tracking-wider text-sky-400">
-          4-Phase Roadmap
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight text-[#f4f4f5]">
-          Curriculum
+      <header className="space-y-2 border-b border-zinc-800/80 pb-6">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#f4f4f5]">
+          Track
         </h1>
-        <p className="text-sm sm:text-base text-[#a1a1aa] max-w-2xl leading-relaxed">
-          Every module maps directly to industry standards (PortSwigger, OWASP,
-          Azure Security, MITRE ATLAS, NIST AI RMF) and requires a hands-on lab
-          or writeup before marking it done.
+        <p className="font-mono text-xs tabular-nums text-[#a1a1aa]">
+          {stats.doneModules}/{stats.totalModules} modules · {stats.doneLabs}/
+          {stats.totalLabs} labs · {posts.length}{" "}
+          {posts.length === 1 ? "note" : "notes"}
         </p>
-        <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs text-[#a1a1aa]">
-          <span>
-            Modules:{" "}
-            <strong className="text-[#f4f4f5]">
-              {stats.doneModules}/{stats.totalModules}
-            </strong>
-          </span>
-          <span>
-            Labs:{" "}
-            <strong className="text-[#f4f4f5]">
-              {stats.doneLabs}/{stats.totalLabs}
-            </strong>
-          </span>
-          <span>
-            Writeups: <strong className="text-[#f4f4f5]">{posts.length}</strong>
-          </span>
-        </div>
       </header>
 
-      <div className="space-y-12">
+      <div className="space-y-10">
         {PHASES.map((phase) => {
           const modules = getModulesByPhase(phase.id);
           return (
             <section
               key={phase.id}
               id={phase.id}
-              className="space-y-4 scroll-mt-20"
+              className="space-y-2.5 scroll-mt-20"
             >
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#a1a1aa]">
-                  <span className="text-sky-400 font-semibold">
-                    {phase.label.toUpperCase()}
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-base sm:text-lg font-semibold text-[#f4f4f5]">
+                  <span className="font-mono text-xs tabular-nums text-[#71717a] mr-2">
+                    0{phase.order}
                   </span>
-                  <span>·</span>
-                  <span>{phase.duration}</span>
-                </div>
-                <h2 className="text-xl font-semibold text-[#f4f4f5]">
                   {phase.title}
                 </h2>
-                <p className="text-sm text-[#a1a1aa] max-w-3xl">
-                  {phase.summary}
-                </p>
+                <span className="font-mono text-xs text-[#71717a]">
+                  {phase.duration}
+                </span>
               </div>
 
-              <div className="grid gap-3">
+              <ul className="divide-y divide-zinc-800/70 border-y border-zinc-800/70">
                 {modules.map((mod) => {
                   const doneLabs = mod.labs.filter((lab) => lab.done).length;
-                  const pct =
-                    mod.labs.length > 0
-                      ? Math.round((doneLabs / mod.labs.length) * 100)
-                      : 0;
-                  const writeupCount = postCountByModule.get(mod.id) ?? 0;
+                  const noteCount = postCountByModule.get(mod.id) ?? 0;
 
                   return (
-                    <Link
-                      key={mod.id}
-                      href={`/curriculum/${mod.id}`}
-                      className="group rounded-xl border border-[#27272a] bg-[#111113] p-5 hover:border-sky-500/40 transition-colors space-y-3"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2.5">
-                          <span className="font-mono text-xs font-semibold text-zinc-200 bg-zinc-800 px-2 py-0.5 rounded">
-                            {mod.code}
-                          </span>
-                          <StatusBadge status={mod.status} />
-                        </div>
-
-                        <div className="flex items-center gap-3 font-mono text-xs text-[#a1a1aa]">
-                          <span>
-                            {doneLabs}/{mod.labs.length} labs
-                          </span>
-                          <span className="inline-flex items-center gap-1">
-                            <FileText
-                              className="w-3.5 h-3.5"
-                              aria-hidden="true"
-                            />
-                            {writeupCount}
-                          </span>
-                          <ArrowRight
-                            className="w-4 h-4 text-[#71717a] group-hover:text-sky-400 transition-colors"
+                    <li key={mod.id}>
+                      <Link
+                        href={`/curriculum/${mod.id}`}
+                        className="group flex items-center justify-between gap-4 py-3 hover:bg-zinc-900/40 -mx-2 px-2 rounded transition-colors"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full shrink-0 ${DOT_COLOR[mod.status]}`}
                             aria-hidden="true"
                           />
+                          <span
+                            translate="no"
+                            className="font-mono text-xs text-[#a1a1aa] shrink-0 w-9"
+                          >
+                            {mod.code}
+                          </span>
+                          <span className="text-sm text-[#f4f4f5] group-hover:text-sky-400 transition-colors truncate">
+                            {mod.title}
+                          </span>
                         </div>
-                      </div>
 
-                      <div className="space-y-1">
-                        <h3 className="text-base font-semibold text-[#f4f4f5] group-hover:text-sky-400 transition-colors">
-                          {mod.title}
-                        </h3>
-                        <p className="text-sm text-[#a1a1aa] leading-relaxed">
-                          {mod.summary}
-                        </p>
-                      </div>
-
-                      <ProgressBar
-                        value={pct}
-                        label={`${mod.code} lab checklist progress`}
-                        tone={
-                          mod.status === "done"
-                            ? "emerald"
-                            : mod.status === "in_progress"
-                              ? "amber"
-                              : "sky"
-                        }
-                      />
-                    </Link>
+                        <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-[#a1a1aa] shrink-0">
+                          <span>
+                            {doneLabs}/{mod.labs.length}
+                          </span>
+                          {noteCount > 0 ? (
+                            <span className="text-sky-400">
+                              · {noteCount} {noteCount === 1 ? "note" : "notes"}
+                            </span>
+                          ) : null}
+                        </div>
+                      </Link>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </section>
           );
         })}

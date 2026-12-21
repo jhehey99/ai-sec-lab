@@ -30,19 +30,14 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 rounded-md border border-[#27272a] bg-[#18181b] px-2.5 py-1.5 font-mono text-xs text-[#f4f4f5] hover:border-sky-500/50 hover:text-sky-300 transition-colors cursor-pointer shrink-0 ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-[#111113] px-2.5 py-1 font-mono text-xs text-[#f4f4f5] hover:border-zinc-600 hover:text-sky-300 transition-colors cursor-pointer shrink-0 ${className}`}
     >
       {copied ? (
-        <>
-          <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-          <span>Copied</span>
-        </>
+        <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
       ) : (
-        <>
-          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{label}</span>
-        </>
+        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
       )}
+      <span aria-live="polite">{copied ? "Copied" : label}</span>
     </button>
   );
 }

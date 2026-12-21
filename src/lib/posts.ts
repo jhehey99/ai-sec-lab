@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { cache } from "react";
-import { renderMarkdown } from "./markdown";
+import { type HeadingItem, renderMarkdownWithToc } from "./markdown";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
@@ -23,6 +23,7 @@ export interface PostMeta {
 export interface Post extends PostMeta {
   content: string;
   html: string;
+  headings: HeadingItem[];
 }
 
 function normalizeDate(value: unknown): string {
@@ -55,7 +56,10 @@ function parsePostFile(
     slug,
     title: typeof data.title === "string" ? data.title.trim() : slug,
     date: normalizeDate(data.date),
-    moduleId: typeof data.moduleId === "string" ? data.moduleId.trim() : "p1-auth-access",
+    moduleId:
+      typeof data.moduleId === "string"
+        ? data.moduleId.trim()
+        : "p1-auth-access",
     phase: typeof data.phase === "string" ? data.phase.trim() : "phase-1",
     source: typeof data.source === "string" ? data.source.trim() : "Lab Note",
     tags,
@@ -111,8 +115,8 @@ export const getPostBySlug = cache(async (slug: string): Promise<Post | null> =>
       const raw = await fs.readFile(candidate, "utf8");
       const { meta, content } = parsePostFile(`${safeSlug}${ext}`, raw);
       if (isProduction && meta.draft) return null;
-      const html = await renderMarkdown(content);
-      return { ...meta, content, html };
+      const { html, headings } = await renderMarkdownWithToc(content);
+      return { ...meta, content, html, headings };
     } catch {
       continue;
     }

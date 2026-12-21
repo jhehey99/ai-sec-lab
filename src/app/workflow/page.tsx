@@ -5,12 +5,32 @@ import { CopyButton } from "@/components/copy-button";
 
 export const metadata: Metadata = {
   title: "Workflow",
-  description:
-    "The 3-step lab loop: break a lab, debrief with the AI tutor prompt, scaffold a Markdown writeup, and push to Vercel.",
+  description: "3-step lab loop: break, debrief, scaffold, and git push.",
 };
 
 const NEW_POST_CMD =
-  'npm run new-post -- --module p1-auth-access --title "PortSwigger: User ID Controlled by Request Parameter"';
+  'npm run new-post -- --module p1-auth-access --title "PortSwigger: IDOR Lab"';
+
+const STEPS = [
+  {
+    num: "01",
+    title: "Break a lab first",
+    detail:
+      "Try a PortSwigger, Azure, or AI attack lab. Keep the raw request, payload, and what surprised you.",
+  },
+  {
+    num: "02",
+    title: "Debrief with AI",
+    detail:
+      "Copy the tutor prompt below so AI quizzes you on root cause, .NET/Azure fix, and the AI twist before formatting your notes.",
+  },
+  {
+    num: "03",
+    title: "Scaffold, tick checklist, git push",
+    detail:
+      "Run new-post, paste your findings, flip done in src/data/curriculum.ts, and push to main to auto-deploy.",
+  },
+];
 
 export default async function WorkflowPage() {
   const promptPath = path.join(process.cwd(), "AI_TUTOR_PROMPT.md");
@@ -19,120 +39,74 @@ export default async function WorkflowPage() {
   const tutorPrompt = match ? match[1].trim() : rawPrompt.trim();
 
   return (
-    <div className="space-y-10">
-      <header className="space-y-2 border-b border-[#27272a] pb-6">
-        <p className="font-mono text-xs uppercase tracking-wider text-sky-400">
-          Operating Loop
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight text-[#f4f4f5]">
-          Learning &amp; Publishing Workflow
+    <div className="space-y-9">
+      <header className="space-y-1.5 border-b border-zinc-800/80 pb-5">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#f4f4f5]">
+          Workflow
         </h1>
-        <p className="text-sm sm:text-base text-[#a1a1aa] max-w-2xl leading-relaxed">
-          Keep the platform invisible so 95% of your time goes into solving labs
-          and mapping findings back to real .NET, Azure, and AI agent systems.
+        <p className="text-sm text-[#a1a1aa]">
+          Keep the site invisible. Spend 95% of time breaking labs and writing
+          short notes.
         </p>
       </header>
 
-      <section className="grid md:grid-cols-3 gap-3">
-        <div className="rounded-xl border border-[#27272a] bg-[#111113] p-5 space-y-2">
-          <p className="font-mono text-xs text-sky-400">STEP 01</p>
-          <h2 className="text-base font-semibold text-[#f4f4f5]">
-            Break a Lab First
-          </h2>
-          <p className="text-sm text-[#a1a1aa] leading-relaxed">
-            Solve (or genuinely get stuck on) a PortSwigger, Azure, or AI
-            attack lab. Save raw HTTP requests, payloads, and notes before asking
-            AI anything.
-          </p>
-        </div>
+      <ol className="divide-y divide-zinc-800/70 border-y border-zinc-800/70">
+        {STEPS.map((step) => (
+          <li key={step.num} className="py-3.5 flex items-baseline gap-4">
+            <span className="font-mono text-xs tabular-nums text-sky-400 shrink-0">
+              {step.num}
+            </span>
+            <div className="space-y-0.5 min-w-0">
+              <p className="text-sm sm:text-base font-medium text-[#f4f4f5]">
+                {step.title}
+              </p>
+              <p className="text-sm text-[#a1a1aa] leading-relaxed">
+                {step.detail}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
 
-        <div className="rounded-xl border border-[#27272a] bg-[#111113] p-5 space-y-2">
-          <p className="font-mono text-xs text-sky-400">STEP 02</p>
-          <h2 className="text-base font-semibold text-[#f4f4f5]">
-            Debrief With AI Tutor
-          </h2>
-          <p className="text-sm text-[#a1a1aa] leading-relaxed">
-            Paste the prompt below so AI grills you on the root cause, .NET /
-            Azure defense, and AI/agentic twist before formatting your own
-            notes.
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-[#27272a] bg-[#111113] p-5 space-y-2">
-          <p className="font-mono text-xs text-sky-400">STEP 03</p>
-          <h2 className="text-base font-semibold text-[#f4f4f5]">
-            Scaffold &amp; git push
-          </h2>
-          <p className="text-sm text-[#a1a1aa] leading-relaxed">
-            Generate a Markdown file with{" "}
-            <code className="font-mono text-xs text-[#e4e4e7]">
-              npm run new-post
-            </code>
-            , paste your findings, tick your lab in{" "}
-            <code className="font-mono text-xs text-[#e4e4e7]">
-              src/data/curriculum.ts
-            </code>
-            , and push to deploy on Vercel.
-          </p>
-        </div>
-      </section>
-
-      <section className="rounded-xl border border-[#27272a] bg-[#111113] p-5 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-semibold text-[#f4f4f5]">
-              Scaffold Command
-            </h2>
-            <p className="text-xs text-[#a1a1aa]">
-              Creates a pre-filled file inside{" "}
-              <code className="font-mono">content/posts/</code> with valid
-              frontmatter and section headings.
-            </p>
-          </div>
+      <section className="space-y-2">
+        <h2 className="font-mono text-xs uppercase tracking-wider text-[#a1a1aa]">
+          New Note Command
+        </h2>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-lg border border-zinc-800 bg-[#111113] px-3 py-2">
+          <code
+            translate="no"
+            className="font-mono text-xs text-zinc-200 overflow-x-auto whitespace-nowrap min-w-0"
+          >
+            {NEW_POST_CMD}
+          </code>
           <CopyButton text={NEW_POST_CMD} />
         </div>
-        <pre className="rounded-lg border border-[#27272a] bg-[#09090b] p-3.5 overflow-x-auto font-mono text-xs text-sky-300">
-          {NEW_POST_CMD}
-        </pre>
       </section>
 
-      <section className="rounded-xl border border-[#27272a] bg-[#111113] p-5 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <section className="space-y-2.5">
+        <div className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-[#f4f4f5]">
+            <h2 className="font-mono text-xs uppercase tracking-wider text-[#a1a1aa]">
               AI Study Partner Prompt
             </h2>
-            <p className="text-xs text-[#a1a1aa]">
-              Loaded directly from{" "}
-              <code className="font-mono">AI_TUTOR_PROMPT.md</code>. Edit the
-              file to customize it.
+            <p className="text-xs text-[#71717a] mt-0.5">
+              Source:{" "}
+              <code translate="no" className="font-mono text-[#a1a1aa]">
+                AI_TUTOR_PROMPT.md
+              </code>
             </p>
           </div>
           <CopyButton text={tutorPrompt} label="Copy Prompt" />
         </div>
-        <pre className="rounded-lg border border-[#27272a] bg-[#09090b] p-4 overflow-x-auto font-mono text-xs text-[#d4d4d8] leading-relaxed whitespace-pre-wrap">
-          {tutorPrompt}
-        </pre>
-      </section>
 
-      <section className="rounded-xl border border-[#27272a] bg-[#111113] p-5 space-y-2">
-        <h2 className="text-base font-semibold text-[#f4f4f5]">
-          Updating Progress
-        </h2>
-        <p className="text-sm text-[#a1a1aa] leading-relaxed">
-          Open{" "}
-          <code className="font-mono text-xs text-[#e4e4e7]">
-            src/data/curriculum.ts
-          </code>
-          , flip <code className="font-mono text-xs text-[#e4e4e7]">done</code>{" "}
-          from <code className="font-mono text-xs">false</code> to{" "}
-          <code className="font-mono text-xs">true</code> on finished labs, and
-          change module{" "}
-          <code className="font-mono text-xs text-[#e4e4e7]">status</code>{" "}
-          between <code className="font-mono text-xs">todo</code>,{" "}
-          <code className="font-mono text-xs">in_progress</code>, and{" "}
-          <code className="font-mono text-xs">done</code>.
-        </p>
+        <details className="rounded-lg border border-zinc-800 bg-[#111113]">
+          <summary className="px-3.5 py-2.5 text-xs font-mono text-[#a1a1aa] hover:text-[#f4f4f5] cursor-pointer select-none transition-colors">
+            Show full prompt
+          </summary>
+          <pre className="border-t border-zinc-800 px-3.5 py-3 overflow-x-auto font-mono text-xs text-zinc-300 leading-relaxed whitespace-pre-wrap">
+            {tutorPrompt}
+          </pre>
+        </details>
       </section>
     </div>
   );

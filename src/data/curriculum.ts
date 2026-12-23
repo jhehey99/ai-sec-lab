@@ -71,7 +71,7 @@ export const MODULES: CurriculumModule[] = [
       {
         title: "User ID controlled by request parameter (IDOR)",
         url: "https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter",
-        done: false,
+        done: true,
       },
       {
         title: "User role can be modified in user profile",

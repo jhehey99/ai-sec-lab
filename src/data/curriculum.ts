@@ -6,16 +6,11 @@ export interface Phase {
   label: string;
   title: string;
   duration: string;
-  summary: string;
-}
-
-export interface ModuleResource {
-  label: string;
-  url: string;
 }
 
 export interface LabItem {
   title: string;
+  url: string;
   done: boolean;
 }
 
@@ -25,9 +20,6 @@ export interface CurriculumModule {
   code: string;
   title: string;
   status: ModuleStatus;
-  summary: string;
-  deliverable: string;
-  resources: ModuleResource[];
   labs: LabItem[];
 }
 
@@ -36,19 +28,15 @@ export const PHASES: Phase[] = [
     id: "phase-1",
     order: 1,
     label: "Phase 1",
-    title: "AppSec & Threat Modeling (PortSwigger Focus)",
+    title: "AppSec & Threat Modeling",
     duration: "3–4 weeks",
-    summary:
-      "Learn how modern web apps and APIs break, then map each vulnerability class straight to .NET APIs, Azure services, and architecture reviews.",
   },
   {
     id: "phase-2",
     order: 2,
     label: "Phase 2",
-    title: "Cloud, Identity & CI/CD Security (Azure)",
+    title: "Cloud, Identity & CI/CD Security",
     duration: "3–4 weeks",
-    summary:
-      "Turn existing Azure and DevOps experience into formal CloudSec depth: least-privilege identities, supply-chain checks, and hardened containers.",
   },
   {
     id: "phase-3",
@@ -56,8 +44,6 @@ export const PHASES: Phase[] = [
     label: "Phase 3",
     title: "AI & Agentic Security",
     duration: "4–6 weeks",
-    summary:
-      "Focus on what breaks in RAG pipelines, MCP servers, and tool-calling agents — indirect prompt injection, excessive agency, and automated evals.",
   },
   {
     id: "phase-4",
@@ -65,8 +51,6 @@ export const PHASES: Phase[] = [
     label: "Phase 4",
     title: "AI-for-Security & Proof of Work",
     duration: "4–6 weeks",
-    summary:
-      "Combine deterministic scanners with multi-agent LLM triage and ship public portfolio artifacts hiring managers can inspect directly.",
   },
 ];
 
@@ -76,50 +60,28 @@ export const MODULES: CurriculumModule[] = [
     id: "p1-auth-access",
     phaseId: "phase-1",
     code: "P1.1",
-    title: "Authentication & Access Control (IDOR, Privilege Escalation, OAuth/JWT)",
+    title: "Authentication & Access Control",
     status: "in_progress",
-    summary:
-      "Master horizontal and vertical privilege escalation, insecure direct object references (IDOR), session flaws, and OAuth/JWT misconfigurations.",
-    deliverable:
-      "Publish 2+ Break → Root Cause → .NET/MCP Fix writeups from PortSwigger Access Control & Auth labs.",
-    resources: [
-      {
-        label: "PortSwigger: Access Control Vulnerabilities",
-        url: "https://portswigger.net/web-security/access-control",
-      },
-      {
-        label: "PortSwigger: Authentication Labs",
-        url: "https://portswigger.net/web-security/authentication",
-      },
-      {
-        label: "PortSwigger: JWT Attacks",
-        url: "https://portswigger.net/web-security/jwt",
-      },
-      {
-        label: "OWASP API Security Top 10 (API1 & API2)",
-        url: "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
-      },
-    ],
     labs: [
       {
-        title: "Unprotected admin functionality & unpredictable URL",
+        title: "Unprotected admin functionality",
+        url: "https://portswigger.net/web-security/access-control/lab-unprotected-admin-functionality",
         done: false,
       },
       {
         title: "User ID controlled by request parameter (IDOR)",
+        url: "https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter",
         done: false,
       },
       {
-        title: "User role modified in user profile / mass assignment",
+        title: "User role can be modified in user profile",
+        url: "https://portswigger.net/web-security/access-control/lab-user-role-can-be-modified-in-user-profile",
         done: false,
       },
       {
         title: "JWT authentication bypass via flawed signature verification",
+        url: "https://portswigger.net/web-security/jwt/lab-jwt-authentication-bypass-via-flawed-signature-verification",
         done: false,
-      },
-      {
-        title: "Writeup: Map one IDOR lab to .NET authorization & MCP tool scoping",
-        done: true,
       },
     ],
   },
@@ -127,41 +89,27 @@ export const MODULES: CurriculumModule[] = [
     id: "p1-sqli-injection",
     phaseId: "phase-1",
     code: "P1.2",
-    title: "SQL Injection & Server-Side Injection",
+    title: "SQL & OS Command Injection",
     status: "todo",
-    summary:
-      "Exploit classic, UNION, and blind SQL injection plus OS command injection, then verify how parameterized EF Core/Dapper queries and strict input validation stop them.",
-    deliverable:
-      "Publish 1 SQLi deep-dive comparing vulnerable string interpolation vs. parameterized .NET queries and safe read-only AI DB tools.",
-    resources: [
-      {
-        label: "PortSwigger: SQL Injection",
-        url: "https://portswigger.net/web-security/sql-injection",
-      },
-      {
-        label: "PortSwigger: OS Command Injection",
-        url: "https://portswigger.net/web-security/os-command-injection",
-      },
-      {
-        label: "OWASP SQL Injection Prevention Cheat Sheet",
-        url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
-      },
-    ],
     labs: [
       {
-        title: "SQL injection WHERE clause allowing retrieval of hidden data",
+        title: "SQL injection WHERE clause (retrieve hidden data)",
+        url: "https://portswigger.net/web-security/sql-injection/lab-retrieve-hidden-data",
         done: false,
       },
       {
-        title: "SQL injection UNION attack retrieving data from other tables",
+        title: "SQL injection UNION attack (retrieve data from other tables)",
+        url: "https://portswigger.net/web-security/sql-injection/union-attacks/lab-retrieve-data-from-other-tables",
         done: false,
       },
       {
         title: "Blind SQL injection with conditional responses",
+        url: "https://portswigger.net/web-security/sql-injection/blind/lab-conditional-responses",
         done: false,
       },
       {
-        title: "OS command injection, simple case & blind output redirection",
+        title: "OS command injection, simple case",
+        url: "https://portswigger.net/web-security/os-command-injection/lab-simple",
         done: false,
       },
     ],
@@ -170,41 +118,27 @@ export const MODULES: CurriculumModule[] = [
     id: "p1-ssrf",
     phaseId: "phase-1",
     code: "P1.3",
-    title: "Server-Side Request Forgery (SSRF)",
+    title: "Server-Side Request Forgery",
     status: "todo",
-    summary:
-      "Trick servers into calling internal services and cloud metadata endpoints, and understand why AI agents with fetch/browse tools amplify SSRF risk.",
-    deliverable:
-      "Write a short field guide covering Azure IMDS protections, outbound allowlists, and safe URL-fetching wrappers for AI tools.",
-    resources: [
-      {
-        label: "PortSwigger: Server-Side Request Forgery (SSRF)",
-        url: "https://portswigger.net/web-security/ssrf",
-      },
-      {
-        label: "OWASP Server-Side Request Forgery Prevention",
-        url: "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
-      },
-      {
-        label: "Azure Instance Metadata Service (IMDS) Overview",
-        url: "https://learn.microsoft.com/en-us/azure/virtual-machines/instance-metadata-service",
-      },
-    ],
     labs: [
       {
         title: "Basic SSRF against the local server",
+        url: "https://portswigger.net/web-security/ssrf/lab-basic-ssrf-against-localhost",
         done: false,
       },
       {
         title: "Basic SSRF against another back-end system",
+        url: "https://portswigger.net/web-security/ssrf/lab-basic-ssrf-against-backend-system",
         done: false,
       },
       {
-        title: "SSRF with blacklist-based input filter bypass",
+        title: "SSRF with blacklist-based input filter",
+        url: "https://portswigger.net/web-security/ssrf/lab-ssrf-with-blacklist-filter",
         done: false,
       },
       {
-        title: "Design checklist: SSRF-safe URL fetcher for MCP/agent tools",
+        title: "Azure IMDS & cloud metadata protection",
+        url: "https://learn.microsoft.com/en-us/azure/virtual-machines/instance-metadata-service",
         done: false,
       },
     ],
@@ -213,41 +147,27 @@ export const MODULES: CurriculumModule[] = [
     id: "p1-xss-csrf",
     phaseId: "phase-1",
     code: "P1.4",
-    title: "XSS, CSRF, CORS & Browser Security",
+    title: "XSS, CSRF & CORS",
     status: "todo",
-    summary:
-      "Break client-side trust boundaries via reflected/stored/DOM XSS, CSRF, and permissive CORS. Practice enforcing CSP headers and safe Markdown rendering for AI chat UIs.",
-    deliverable:
-      "Switch this lab site's CSP from Report-Only to enforced mode after auditing violations, and document one XSS-in-LLM-output writeup.",
-    resources: [
-      {
-        label: "PortSwigger: Cross-Site Scripting (XSS)",
-        url: "https://portswigger.net/web-security/cross-site-scripting",
-      },
-      {
-        label: "PortSwigger: Cross-Site Request Forgery (CSRF)",
-        url: "https://portswigger.net/web-security/csrf",
-      },
-      {
-        label: "PortSwigger: CORS Vulnerabilities",
-        url: "https://portswigger.net/web-security/cors",
-      },
-    ],
     labs: [
       {
-        title: "Reflected XSS into HTML context with nothing encoded",
+        title: "Reflected XSS into HTML context (nothing encoded)",
+        url: "https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded",
         done: false,
       },
       {
-        title: "Stored XSS into HTML context & DOM XSS sink analysis",
+        title: "Stored XSS into HTML context (nothing encoded)",
+        url: "https://portswigger.net/web-security/cross-site-scripting/stored/lab-html-context-nothing-encoded",
         done: false,
       },
       {
         title: "CSRF vulnerability with no defenses",
+        url: "https://portswigger.net/web-security/csrf/lab-no-defenses",
         done: false,
       },
       {
         title: "CORS vulnerability with basic origin reflection",
+        url: "https://portswigger.net/web-security/cors/lab-basic-origin-reflection-attack",
         done: false,
       },
     ],
@@ -258,76 +178,46 @@ export const MODULES: CurriculumModule[] = [
     code: "P1.5",
     title: "STRIDE Threat Modeling & OWASP API Top 10",
     status: "todo",
-    summary:
-      "Run structured threat modeling during architecture reviews: trust boundaries, data flows, abuse cases, and prioritized mitigations.",
-    deliverable:
-      "Publish a sanitized STRIDE threat model of a distributed Azure microservice + event bus + RAG assistant architecture.",
-    resources: [
-      {
-        label: "OWASP Threat Modeling Cheat Sheet",
-        url: "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
-      },
-      {
-        label: "OWASP API Security Top 10 (2023)",
-        url: "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
-      },
-      {
-        label: "Microsoft Threat Modeling Tool Docs",
-        url: "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool",
-      },
-    ],
     labs: [
       {
-        title: "Diagram data flows & trust boundaries for a sample microservice system",
+        title: "OWASP Threat Modeling Cheat Sheet",
+        url: "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
         done: false,
       },
       {
-        title: "Walk every component through STRIDE and rank top 5 risks",
+        title: "OWASP API Security Top 10 (2023)",
+        url: "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
         done: false,
       },
       {
-        title: "Add 3 reusable threat-model questions for team architecture reviews",
+        title: "Microsoft Threat Modeling Tool",
+        url: "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool",
         done: false,
       },
     ],
   },
 
-  // Phase 2: Cloud, Identity & CI/CD Security (Azure)
+  // Phase 2: Cloud, Identity & CI/CD Security
   {
     id: "p2-azure-iam",
     phaseId: "phase-2",
     code: "P2.1",
-    title: "Azure IAM, Managed Identities & Zero-Trust Auth",
+    title: "Azure IAM & Managed Identities",
     status: "todo",
-    summary:
-      "Eliminate shared keys and long-lived secrets with managed identities, service principals, workload identity federation, and scoped RBAC.",
-    deliverable:
-      "Write a migration playbook showing shared access keys → Entra ID managed identity / RBAC with verification checks.",
-    resources: [
-      {
-        label: "Microsoft Learn: Managed Identities for Azure Resources",
-        url: "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
-      },
-      {
-        label: "Azure Well-Architected Security Pillar",
-        url: "https://learn.microsoft.com/en-us/azure/well-architected/security/",
-      },
-      {
-        label: "Azure RBAC Best Practices",
-        url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
-      },
-    ],
     labs: [
       {
-        title: "Audit a sample Azure Service Bus / Storage setup for overly broad roles",
+        title: "Managed Identities for Azure Resources",
+        url: "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
         done: false,
       },
       {
-        title: "Design workload identity federation for CI/CD (zero client secrets)",
+        title: "Azure RBAC Best Practices",
+        url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
         done: false,
       },
       {
-        title: "Document least-privilege RBAC patterns for multi-service apps",
+        title: "Azure Well-Architected Security Pillar",
+        url: "https://learn.microsoft.com/en-us/azure/well-architected/security/",
         done: false,
       },
     ],
@@ -338,35 +228,20 @@ export const MODULES: CurriculumModule[] = [
     code: "P2.2",
     title: "CI/CD Security, SAST & SCA",
     status: "todo",
-    summary:
-      "Embed automated static analysis (Semgrep, CodeQL), dependency/image scanning (Trivy), secret detection, and branch/pipeline protections without killing velocity.",
-    deliverable:
-      "Ship a working CI security workflow scanning this repo or a .NET/TS demo repo with SARIF findings and noise-tuning notes.",
-    resources: [
-      {
-        label: "Semgrep Documentation",
-        url: "https://semgrep.dev/docs/",
-      },
-      {
-        label: "Trivy Security Scanner Docs",
-        url: "https://trivy.dev/",
-      },
-      {
-        label: "OWASP CI/CD Security Top 10",
-        url: "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
-      },
-    ],
     labs: [
       {
-        title: "Run Semgrep locally and write 1 custom rule for a .NET or TS anti-pattern",
+        title: "Semgrep Docs & Custom Rules",
+        url: "https://semgrep.dev/docs/",
         done: false,
       },
       {
-        title: "Scan dependencies and a Docker image with Trivy",
+        title: "Trivy Vulnerability & Container Scanner",
+        url: "https://trivy.dev/",
         done: false,
       },
       {
-        title: "Add secret scanning and lock down CI pipeline permissions",
+        title: "OWASP CI/CD Security Top 10",
+        url: "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
         done: false,
       },
     ],
@@ -377,35 +252,20 @@ export const MODULES: CurriculumModule[] = [
     code: "P2.3",
     title: "Container Hardening & Private Networking",
     status: "todo",
-    summary:
-      "Harden Docker images (minimal base, non-root user, read-only filesystem) and isolate Azure data services with private endpoints and posture checks.",
-    deliverable:
-      "Publish a before/after container hardening & cloud posture audit writeup with measured attack-surface reduction.",
-    resources: [
-      {
-        label: "OWASP Docker Security Cheat Sheet",
-        url: "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
-      },
-      {
-        label: "Prowler Cloud Security Tool",
-        url: "https://github.com/prowler-cloud/prowler",
-      },
-      {
-        label: "Azure Private Link & Private Endpoints",
-        url: "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview",
-      },
-    ],
     labs: [
       {
-        title: "Harden a sample Dockerfile (multi-stage, non-root, pinned digest)",
+        title: "OWASP Docker Security Cheat Sheet",
+        url: "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
         done: false,
       },
       {
-        title: "Run Prowler or Defender posture checks against a sandbox environment",
+        title: "Prowler Cloud Security Posture",
+        url: "https://github.com/prowler-cloud/prowler",
         done: false,
       },
       {
-        title: "Document private endpoint + NSG segmentation for an AI/RAG stack",
+        title: "Azure Private Link & Private Endpoints",
+        url: "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview",
         done: false,
       },
     ],
@@ -416,37 +276,27 @@ export const MODULES: CurriculumModule[] = [
     id: "p3-owasp-llm",
     phaseId: "phase-3",
     code: "P3.1",
-    title: "OWASP LLM Top 10 & Indirect Prompt Injection",
+    title: "OWASP LLM Top 10 & Prompt Injection",
     status: "todo",
-    summary:
-      "Understand how untrusted documents poison RAG context, trigger indirect prompt injection, leak cross-tenant embeddings, or cause unsafe output rendering.",
-    deliverable:
-      "Build a minimal RAG poisoning demo and publish the defense pattern (tenant ACL filters before retrieval + strict output handling).",
-    resources: [
-      {
-        label: "OWASP Top 10 for LLM Applications",
-        url: "https://genai.owasp.org/llm-top-10/",
-      },
-      {
-        label: "OWASP Prompt Injection Prevention Cheat Sheet",
-        url: "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
-      },
-      {
-        label: "PortSwigger: Web LLM Attacks",
-        url: "https://portswigger.net/web-security/llm-attacks",
-      },
-    ],
     labs: [
       {
-        title: "Complete PortSwigger Web LLM attack labs",
+        title: "Lab: Exploiting LLM APIs with excessive agency",
+        url: "https://portswigger.net/web-security/llm-attacks/lab-exploiting-llm-apis-with-excessive-agency",
         done: false,
       },
       {
-        title: "Reproduce indirect prompt injection via a poisoned RAG document",
+        title: "Lab: Indirect prompt injection",
+        url: "https://portswigger.net/web-security/llm-attacks/lab-indirect-prompt-injection",
         done: false,
       },
       {
-        title: "Implement pre-retrieval tenant/ACL filtering in a demo vector search",
+        title: "Lab: Insecure output handling in LLMs",
+        url: "https://portswigger.net/web-security/llm-attacks/lab-exploiting-insecure-output-handling-in-llms",
+        done: false,
+      },
+      {
+        title: "OWASP Top 10 for LLM Applications",
+        url: "https://genai.owasp.org/llm-top-10/",
         done: false,
       },
     ],
@@ -457,31 +307,15 @@ export const MODULES: CurriculumModule[] = [
     code: "P3.2",
     title: "Securing MCP Servers & Tool-Calling Agents",
     status: "todo",
-    summary:
-      "Apply least privilege to agentic workflows: per-user tool scoping, schema validation, sandboxed execution, MCP poisoning defenses, and human-in-the-loop approvals.",
-    deliverable:
-      "Write an architectural blueprint for securing MCP servers and multi-agent tools in enterprise production systems.",
-    resources: [
-      {
-        label: "OWASP GenAI Security Project",
-        url: "https://genai.owasp.org/",
-      },
-      {
-        label: "Model Context Protocol Security Guidance",
-        url: "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices",
-      },
-    ],
     labs: [
       {
-        title: "Threat model an MCP server with read/write tools using STRIDE",
+        title: "MCP Security Best Practices",
+        url: "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices",
         done: false,
       },
       {
-        title: "Design a confused-deputy & excessive-agency mitigation checklist",
-        done: false,
-      },
-      {
-        title: "Prototype human-in-the-loop confirmation for destructive tool calls",
+        title: "OWASP GenAI Security Project",
+        url: "https://genai.owasp.org/",
         done: false,
       },
     ],
@@ -492,35 +326,20 @@ export const MODULES: CurriculumModule[] = [
     code: "P3.3",
     title: "AI Attack Labs & MITRE ATLAS",
     status: "todo",
-    summary:
-      "Practice adversarial prompting and AI challenge labs, then map real techniques and mitigations cleanly using MITRE ATLAS vocabulary.",
-    deliverable:
-      "Publish a lab report mapping 5 attack attempts to MITRE ATLAS technique IDs and concrete architectural mitigations.",
-    resources: [
-      {
-        label: "MITRE ATLAS Framework",
-        url: "https://atlas.mitre.org/",
-      },
-      {
-        label: "Lakera Gandalf",
-        url: "https://gandalf.lakera.ai/",
-      },
-      {
-        label: "Dreadnode Crucible",
-        url: "https://crucible.dreadnode.io/",
-      },
-    ],
     labs: [
       {
-        title: "Clear Lakera Gandalf levels 1–7 and log what bypassed each guardrail",
+        title: "Lakera Gandalf (Prompt Injection Levels 1–7)",
+        url: "https://gandalf.lakera.ai/",
         done: false,
       },
       {
-        title: "Complete 2–3 AI/agent challenges on Dreadnode Crucible",
+        title: "Dreadnode Crucible (AI Security Challenges)",
+        url: "https://crucible.dreadnode.io/",
         done: false,
       },
       {
-        title: "Map findings to MITRE ATLAS tactics and techniques",
+        title: "MITRE ATLAS Threat Matrix",
+        url: "https://atlas.mitre.org/",
         done: false,
       },
     ],
@@ -531,31 +350,15 @@ export const MODULES: CurriculumModule[] = [
     code: "P3.4",
     title: "AI Security Evals & NIST AI RMF",
     status: "todo",
-    summary:
-      "Treat AI security regressions like unit tests: automated adversarial suites for data leakage, prompt injection, and tool misuse plus risk language for executives.",
-    deliverable:
-      "Ship a 20-case automated security eval suite and summarize how findings map to NIST AI RMF (Govern, Map, Measure, Manage).",
-    resources: [
-      {
-        label: "NIST AI Risk Management Framework (AI RMF)",
-        url: "https://www.nist.gov/itl/ai-risk-management-framework",
-      },
-      {
-        label: "Promptfoo Red-Teaming & Evals",
-        url: "https://www.promptfoo.dev/docs/red-team/",
-      },
-    ],
     labs: [
       {
-        title: "Author 20 adversarial prompt & tool-misuse test cases",
+        title: "Promptfoo Red-Teaming & Security Evals",
+        url: "https://www.promptfoo.dev/docs/red-team/",
         done: false,
       },
       {
-        title: "Run automated pass/fail scoring before and after hardening",
-        done: false,
-      },
-      {
-        title: "Write a 1-page NIST AI RMF summary tailored to engineering leadership",
+        title: "NIST AI Risk Management Framework (AI RMF)",
+        url: "https://www.nist.gov/itl/ai-risk-management-framework",
         done: false,
       },
     ],
@@ -566,33 +369,17 @@ export const MODULES: CurriculumModule[] = [
     id: "p4-sast-llm-triage",
     phaseId: "phase-4",
     code: "P4.1",
-    title: "Deterministic SAST + LLM Vulnerability Triage",
+    title: "SAST + LLM Vulnerability Triage",
     status: "todo",
-    summary:
-      "Combine reliable static scanners (Semgrep/CodeQL) with LLM triage to cut false positives, explain exploitability, and propose minimal verified PR fixes.",
-    deliverable:
-      "Benchmark deterministic + LLM triage on a labeled sample repo and report precision, recall, and review time saved.",
-    resources: [
-      {
-        label: "Semgrep Rules Registry",
-        url: "https://semgrep.dev/explore",
-      },
-      {
-        label: "GitHub CodeQL Docs",
-        url: "https://codeql.github.com/docs/",
-      },
-    ],
     labs: [
       {
-        title: "Collect 15–20 real/synthetic SAST alerts (true + false positives)",
+        title: "Semgrep Rules Registry",
+        url: "https://semgrep.dev/explore",
         done: false,
       },
       {
-        title: "Build a structured triage prompt/pipeline outputting evidence & confidence",
-        done: false,
-      },
-      {
-        title: "Measure precision/recall and publish what failed",
+        title: "GitHub CodeQL Docs",
+        url: "https://codeql.github.com/docs/",
         done: false,
       },
     ],
@@ -601,33 +388,17 @@ export const MODULES: CurriculumModule[] = [
     id: "p4-mcp-guardrail",
     phaseId: "phase-4",
     code: "P4.2",
-    title: "Portfolio Build: MCP Permission Gateway & Audit Layer",
+    title: "Portfolio: MCP Permission Gateway",
     status: "todo",
-    summary:
-      "Build a small, production-minded open-source proxy/middleware for MCP servers enforcing per-user tool policy, input/output checks, rate limits, and audit logs.",
-    deliverable:
-      "Public GitHub repo + architecture writeup + demo showing blocked unauthorized tool calls and full audit trace.",
-    resources: [
-      {
-        label: "OWASP Top 10 for LLM Applications",
-        url: "https://genai.owasp.org/llm-top-10/",
-      },
-      {
-        label: "Model Context Protocol Docs",
-        url: "https://modelcontextprotocol.io/",
-      },
-    ],
     labs: [
       {
-        title: "Define policy schema (allowlist, user scopes, approval-required tools)",
+        title: "Model Context Protocol Docs",
+        url: "https://modelcontextprotocol.io/",
         done: false,
       },
       {
-        title: "Implement policy enforcement + structured JSON audit logging",
-        done: false,
-      },
-      {
-        title: "Add adversarial regression tests and publish architecture post",
+        title: "OWASP Top 10 for LLM Applications",
+        url: "https://genai.owasp.org/llm-top-10/",
         done: false,
       },
     ],
@@ -671,4 +442,21 @@ export function getCurriculumStats() {
       totalModules > 0 ? Math.round((doneModules / totalModules) * 100) : 0,
     labProgressPct: totalLabs > 0 ? Math.round((doneLabs / totalLabs) * 100) : 0,
   };
+}
+
+export function getNextLab(): { module: CurriculumModule; lab: LabItem } | null {
+  const { activeModule } = getCurriculumStats();
+  const activeNext = activeModule.labs.find((lab) => !lab.done);
+  if (activeNext) {
+    return { module: activeModule, lab: activeNext };
+  }
+
+  for (const mod of MODULES) {
+    const next = mod.labs.find((lab) => !lab.done);
+    if (next) {
+      return { module: mod, lab: next };
+    }
+  }
+
+  return null;
 }

@@ -63,7 +63,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
 
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums text-[#a1a1aa]">
           <Link
-            href={`/curriculum/${post.moduleId}`}
+            href={`/#${post.moduleId}`}
             translate="no"
             className="text-zinc-200 hover:text-sky-400 transition-colors"
           >

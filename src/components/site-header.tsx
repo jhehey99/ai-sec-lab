@@ -4,10 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/curriculum", label: "Track" },
+  { href: "/", label: "Track" },
   { href: "/posts", label: "Notes" },
-  { href: "/workflow", label: "Workflow" },
 ];
 
 export function SiteHeader() {

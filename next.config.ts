@@ -25,6 +25,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      { source: "/curriculum", destination: "/", permanent: false },
+      { source: "/curriculum/:path*", destination: "/", permanent: false },
+      { source: "/workflow", destination: "/", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

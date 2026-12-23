@@ -76,7 +76,7 @@ export const MODULES: CurriculumModule[] = [
       {
         title: "User role can be modified in user profile",
         url: "https://portswigger.net/web-security/access-control/lab-user-role-can-be-modified-in-user-profile",
-        done: false,
+        done: true,
       },
       {
         title: "JWT authentication bypass via flawed signature verification",

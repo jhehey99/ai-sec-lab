@@ -26,7 +26,7 @@ const processor = unified()
 
 function decodeEntities(value: string): string {
   return value
-    .replace(/&amp;/g, "&")
+    .replace(/&amp;|&#x26;/g, "&")
     .replace(/&lt;|&#x3[cC];/g, "<")
     .replace(/&gt;|&#x3[eE];/g, ">")
     .replace(/&quot;/g, '"')

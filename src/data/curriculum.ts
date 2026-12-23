@@ -66,7 +66,7 @@ export const MODULES: CurriculumModule[] = [
       {
         title: "Unprotected admin functionality",
         url: "https://portswigger.net/web-security/access-control/lab-unprotected-admin-functionality",
-        done: false,
+        done: true,
       },
       {
         title: "User ID controlled by request parameter (IDOR)",
